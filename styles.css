@@ -21,7 +21,7 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: 238px minmax(0, 1fr);
   min-height: 100vh;
-  max-width: 1600px;
+  max-width: 2200px;
   margin: 0 auto;
   background: #fff;
   box-shadow: 0 8px 40px rgba(31, 41, 55, 0.08);
@@ -531,6 +531,19 @@ button { cursor: pointer; }
 }
 .export-menu button:hover { background: #f4f5f8; }
 .export-menu .danger-menu-item { color: #dc2626; }
+
+@media (min-width: 1670px) and (min-height: 912px) {
+  .app-shell { grid-template-columns: 270px minmax(0, 1fr); }
+  .sidebar { padding: 28px 22px; }
+  .toolbar { height: 92px; padding: 0 36px; }
+  .toolbar h1 { min-width: 220px; font-size: 24px; }
+  .toolbar-actions { gap: 18px; }
+  .search-box { width: 250px; }
+  .calendar-content { height: calc(100vh - 92px); }
+  .month-grid { grid-template-rows: 42px repeat(6, minmax(100px, 1fr)); }
+  .day-cell { min-height: 110px; padding: 10px; }
+  .event-pill { height: 28px; font-size: 11px; }
+}
 
 @media (min-width: 901px) and (max-width: 1200px) {
   .app-shell { grid-template-columns: 205px minmax(0, 1fr); }
