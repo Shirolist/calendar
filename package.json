@@ -1,0 +1,9 @@
+{
+  "name": "rea-calendar",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "check": "node --check app.js"
+  }
+}
