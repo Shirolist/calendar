@@ -440,13 +440,11 @@ function toggleExportMenu(event) {
 }
 
 document.querySelector('#exportButton').addEventListener('click', toggleExportMenu)
-document.querySelector('#mobileExportButton').addEventListener('click', toggleExportMenu)
 
 document.addEventListener('click', event => {
   if (
     !event.target.closest('#exportMenu') &&
-    !event.target.closest('#exportButton') &&
-    !event.target.closest('#mobileExportButton')
+    !event.target.closest('#exportButton')
   ) {
     exportMenu.hidden = true
   }
@@ -495,7 +493,6 @@ function openImportPicker() {
 }
 
 document.querySelector('#importJsonButton').addEventListener('click', openImportPicker)
-document.querySelector('#mobileImportButton').addEventListener('click', openImportPicker)
 
 async function importEvents(file) {
   const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ''))
