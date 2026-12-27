@@ -531,6 +531,7 @@ button { cursor: pointer; }
 }
 .export-menu button:hover { background: #f4f5f8; }
 .export-menu .danger-menu-item { color: #dc2626; }
+.mobile-file-actions { display: none; }
 
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 72px minmax(0, 1fr); }
@@ -561,6 +562,43 @@ button { cursor: pointer; }
   .view-switcher button { padding: 0 6px; }
   .export-button { width: 32px; height: 32px; }
   .toolbar h1 { min-width: 0; }
-  .calendar-content { height: calc(100vh - 142px); }
+  .calendar-content { height: calc(100vh - 206px); }
   .form-row { grid-template-columns: 1fr; }
+  .mobile-file-actions {
+    position: fixed;
+    z-index: 15;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    height: 52px;
+    border: 1px solid #e5e7ed;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 28px rgba(31, 41, 55, 0.15);
+    padding: 6px;
+    backdrop-filter: blur(8px);
+  }
+  .mobile-file-actions button {
+    border: 0;
+    border-radius: 8px;
+    background: #f1f1ff;
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 750;
+  }
+  .mobile-file-actions button:last-child {
+    background: #4f46e5;
+    color: #fff;
+  }
+  #exportButton { display: none; }
+  .export-menu {
+    top: auto;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+  }
 }

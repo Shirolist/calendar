@@ -434,13 +434,20 @@ searchInput.addEventListener('input', () => {
   render()
 })
 
-document.querySelector('#exportButton').addEventListener('click', event => {
+function toggleExportMenu(event) {
   event.stopPropagation()
   exportMenu.hidden = !exportMenu.hidden
-})
+}
+
+document.querySelector('#exportButton').addEventListener('click', toggleExportMenu)
+document.querySelector('#mobileExportButton').addEventListener('click', toggleExportMenu)
 
 document.addEventListener('click', event => {
-  if (!event.target.closest('#exportMenu') && !event.target.closest('#exportButton')) {
+  if (
+    !event.target.closest('#exportMenu') &&
+    !event.target.closest('#exportButton') &&
+    !event.target.closest('#mobileExportButton')
+  ) {
     exportMenu.hidden = true
   }
 })
@@ -481,11 +488,14 @@ exportMenu.addEventListener('click', event => {
   exportMenu.hidden = true
 })
 
-document.querySelector('#importJsonButton').addEventListener('click', () => {
+function openImportPicker() {
   exportMenu.hidden = true
   importJsonInput.value = ''
   importJsonInput.click()
-})
+}
+
+document.querySelector('#importJsonButton').addEventListener('click', openImportPicker)
+document.querySelector('#mobileImportButton').addEventListener('click', openImportPicker)
 
 async function importEvents(file) {
   const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ''))
